@@ -1,0 +1,66 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Calculadora UNIMEX</title>
+    <link rel="stylesheet" href="~/css/Auth.css">
+</head>
+<body>
+
+    <main class="auth-layout" id="authMain">
+
+        <section class="artwork">
+            <img src="~/img/auth/rocket-frame.svg" class="rocket" alt="Animación">
+        </section>
+
+        <section class="auth-card">
+
+            <img src="~/img/logo.png" alt="Logo UNIMEX" class="logo-login">
+
+            <h1>Calculadora UNIMEX</h1>
+<p class="subtitulo">
+    Bienvenido, ingresa para calcular tus calificaciones
+</p>
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <p class="mensaje-exito">@TempData["Mensaje"]</p>
+            }
+
+            <form method="post" action="/Auth/Login" id="authForm">
+
+                <div class="input-group">
+                    <input type="email" name="correo" placeholder="Correo electrónico" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Contraseña" required>
+                </div>
+
+                <button class="btn" type="submit">
+    Entrar a la calculadora
+</button>
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <p class="error">@ViewBag.Error</p>
+            }
+
+            <p class="nota">
+                ¿No tienes cuenta?
+                <a href="/Auth/Registro">Regístrate aquí</a>
+            </p>
+        </section>
+
+        <div class="transition"></div>
+    </main>
+
+    <script src="~/js/AuthAnimation.js"></script>
+</body>
+</html>

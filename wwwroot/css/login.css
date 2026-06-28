@@ -1,0 +1,220 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#1976d2,#0a3d91 40%,#05295f);
+}
+
+/* Fondo */
+
+.background-shapes{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.shape{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(15px);
+    opacity:.35;
+}
+
+.s1{
+    width:250px;
+    height:250px;
+    background:#4fc3f7;
+    top:10%;
+    left:15%;
+}
+
+.s2{
+    width:350px;
+    height:350px;
+    background:#2196f3;
+    right:10%;
+    top:20%;
+}
+
+.s3{
+    width:300px;
+    height:300px;
+    background:#64b5f6;
+    bottom:5%;
+    right:5%;
+}
+
+.s4{
+    width:180px;
+    height:180px;
+    background:#90caf9;
+    bottom:15%;
+    left:10%;
+}
+
+.s5{
+    width:220px;
+    height:220px;
+    background:#42a5f5;
+    top:50%;
+    left:35%;
+}
+
+/* Contenedor */
+
+.contenedor{
+    position:relative;
+    z-index:2;
+}
+
+/* Tarjeta */
+
+.login-card{
+
+    width:420px;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,.25);
+
+    text-align:center;
+
+    color:white;
+}
+
+/* Logo */
+
+.logo{
+
+    width:130px;
+    height:130px;
+
+    object-fit:contain;
+
+    background:white;
+
+    border-radius:50%;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 0 20px #42a5f5,
+    0 0 40px #2196f3,
+    0 0 60px #1565c0;
+}
+
+h1{
+    margin-bottom:10px;
+    font-size:32px;
+}
+
+.subtitulo{
+    margin-bottom:25px;
+    color:#d6e9ff;
+}
+
+/* Inputs */
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    outline:none;
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    font-size:15px;
+}
+
+.input-group input::placeholder{
+    color:#d8e7ff;
+}
+
+/* Botón */
+
+.btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:
+    linear-gradient(135deg,#2196f3,#1565c0);
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 20px rgba(33,150,243,.4);
+}
+
+.nota{
+    margin-top:20px;
+}
+
+.nota a{
+    color:#90caf9;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.error{
+    color:#ff8a80;
+    margin-top:15px;
+}
+
+.mensaje-exito{
+    color:#69f0ae;
+    margin-bottom:15px;
+}

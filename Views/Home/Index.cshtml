@@ -1,0 +1,164 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora UNIMEX</title>
+
+    <link rel="stylesheet" href="~/css/styles.css?v=40">
+</head>
+
+<body class="neon-body" onload="obtenerCocheAleatorio()">
+
+    <div class="neon-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-bg"></div>
+    </div>
+
+    <header class="navbar neon-border">
+        <div class="logo">
+            <img src="~/img/logo.png" alt="Logo UNIMEX">
+            <span>Calculadora UNIMEX</span>
+        </div>
+
+        <div class="user">
+            <span>👤 Hola, @ViewBag.CorreoUsuario</span>
+            <a href="/Auth/Logout">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="bienvenida neon-card">
+            <h1>¡Bienvenido a la Calculadora UNIMEX!</h1>
+            <p>Calcula tus calificaciones finales y descubre qué necesitas en tu examen.</p>
+            <p class="azul neon-text">También puedes ver un coche aleatorio como agradecimiento.</p>
+        </section>
+
+        <div class="tabs">
+            <button id="tabCoche" class="tab activo" onclick="mostrarCoche()">
+                🚙 Agradecimiento
+            </button>
+
+            <button id="tabCalc" class="tab" onclick="mostrarCalculadora()">
+                🧮 Calculadora
+            </button>
+        </div>
+
+        <section id="seccionCoche" class="panel-coche neon-card">
+
+            <div class="info-coche">
+                <h2>🚗 Coche aleatorio</h2>
+                <p>Imagen obtenida desde tu Web Service.</p>
+                <p>Gracias por usar la Calculadora UNIMEX.</p>
+
+                <button class="btn azul-btn" onclick="obtenerCocheAleatorio()">
+                    🔄 Mostrar otro coche
+                </button>
+            </div>
+
+            <div id="cocheResultado" class="imagen-coche neon-img">
+                <p>Cargando imagen...</p>
+            </div>
+
+            <div class="info-coche">
+                <h2>Continuar</h2>
+                <p>Puedes avanzar directamente a la calculadora de calificaciones.</p>
+
+                <button class="btn verde-btn" onclick="mostrarCalculadora()">
+                    ✓ Continuar a la calculadora
+                </button>
+            </div>
+
+        </section>
+
+        <section id="seccionCalculadora" class="calculadora neon-card">
+
+            <div class="titulo-seccion">
+                <h2>📖 Calculadora de Calificaciones</h2>
+                <p>Parciales 40% + Examen 60% = Calificación Final</p>
+            </div>
+
+            <div class="grid">
+
+                <div class="datos tarjeta neon-panel">
+                    <h3>Datos del alumno</h3>
+
+                    <label>Nombre:</label>
+                    <input type="text" id="nombreAlumno" placeholder="Escribe tu nombre">
+
+                    <label>Carrera:</label>
+                    <select id="carrera">
+                        <option value="">Selecciona tu carrera</option>
+                        <option>Sistemas Computacionales</option>
+                        <option>Administración</option>
+                        <option>Derecho</option>
+                        <option>Contaduría</option>
+                    </select>
+
+                    <div class="instrucciones">
+                        <strong>Instrucciones</strong>
+                        <p>Ingresa tus calificaciones parciales y tu calificación del examen final.</p>
+                        <p>La calculadora te dirá tu promedio y una recomendación.</p>
+                    </div>
+                </div>
+
+                <div class="materias tarjeta neon-panel">
+                    <h3>Materias</h3>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Materia</th>
+                                    <th>Promedio Parciales</th>
+                                    <th>Necesitas en examen</th>
+                                    <th>Calificación examen</th>
+                                    <th>Calificación Final</th>
+                                    <th>Mensaje</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaMaterias"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="acciones">
+                        <button class="btn azul-btn" onclick="calcular()">🧮 Calcular</button>
+                        <button class="btn gris-btn" onclick="limpiar()">🗑 Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="resultados neon-panel">
+                    <div class="box verde">
+                        <h3>Promedio General</h3>
+                        <h2 id="promedioGeneral">-</h2>
+                    </div>
+
+                    <div class="box amarillo">
+                        <h3>Resultado General</h3>
+                        <h2 id="resultadoGeneral">-</h2>
+                    </div>
+
+                    <div class="box recomendacion-box">
+                        <h3>Recomendación</h3>
+                        <p id="recomendacion">Ingresa tus calificaciones para obtener una recomendación.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="~/js/calculadora.js?v=40"></script>
+    <script src="~/js/webservice.js"></script>
+
+</body>
+</html>
