@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--Autor: Pablo Fecha: 25/07/2026-->
+<ContentPage
+    x:Class="CalculadoraUnimex.App.Pages.CalculatorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource Navy900}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Border
+            Grid.Row="0"
+            Padding="18"
+            BackgroundColor="#D1020819"
+            Stroke="#00E5FF"
+            StrokeThickness="1">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                <Image Source="logo.png" HeightRequest="46" />
+
+                <VerticalStackLayout Grid.Column="1" Margin="12,0">
+                    <Label
+                        Text="Calculadora de Calificaciones"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+                    <Label
+                        x:Name="UserLabel"
+                        TextColor="#D9ECFF"
+                        FontSize="12" />
+                </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="2"
+                    Text="Coche"
+                    Style="{StaticResource SecondaryButton}"
+                    HeightRequest="40"
+                    FontSize="13"
+                    Clicked="OnBackToCarClicked" />
+
+                <Button
+                    Grid.Column="3"
+                    Text="Salir"
+                    Style="{StaticResource DangerButton}"
+                    Clicked="OnLogoutClicked" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <Border Style="{StaticResource GlassCard}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Datos del alumno" Style="{StaticResource Title}" FontSize="20" />
+                        <Label Text="Parciales 40% + Examen 60% = Calificación Final" Style="{StaticResource Subtitle}" />
+
+                        <Entry x:Name="NombreEntry" Placeholder="Nombre completo" Style="{StaticResource NeonEntry}" />
+
+                        <Picker
+                            x:Name="CarreraPicker"
+                            Title="Selecciona tu carrera"
+                            TextColor="White"
+                            TitleColor="#C7DAF5"
+                            HeightRequest="54">
+                            <Picker.Items>
+                                <x:String>Sistemas Computacionales</x:String>
+                                <x:String>Administración</x:String>
+                                <x:String>Derecho</x:String>
+                                <x:String>Contaduría</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GlassCard}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Materias" Style="{StaticResource Title}" FontSize="20" />
+
+                        <VerticalStackLayout x:Name="MateriasContainer" Spacing="16" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Button
+                                Grid.Column="0"
+                                x:Name="CalcularButton"
+                                Text="🧮 Calcular"
+                                Style="{StaticResource PrimaryButton}"
+                                Clicked="OnCalcularClicked" />
+                            <Button
+                                Grid.Column="1"
+                                x:Name="LimpiarButton"
+                                Text="🗑 Limpiar"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnLimpiarClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GlassCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Promedio General" TextColor="#D9ECFF" FontSize="14" />
+                        <Label x:Name="PromedioLabel" Text="-" TextColor="#69F0AE" FontSize="34" FontAttributes="Bold" />
+
+                        <Label Text="Resultado General" TextColor="#D9ECFF" FontSize="14" />
+                        <Label x:Name="ResultadoGeneralLabel" Text="-" TextColor="White" FontSize="22" FontAttributes="Bold" />
+
+                        <Label Text="Recomendación" TextColor="#D9ECFF" FontSize="14" />
+                        <Label
+                            x:Name="RecomendacionLabel"
+                            Text="Ingresa tus calificaciones para obtener una recomendación."
+                            TextColor="#AFCBDF"
+                            FontSize="13" />
+
+                        <ActivityIndicator x:Name="Loading" IsRunning="False" IsVisible="False" Color="#00E5FF" />
+
+                        <Label
+                            x:Name="MessageLabel"
+                            TextColor="#69F0AE"
+                            FontSize="13"
+                            HorizontalTextAlignment="Center"
+                            IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

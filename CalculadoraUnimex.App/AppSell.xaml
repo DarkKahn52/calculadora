@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--Autor: Pablo Fecha: 25/07/2026-->
+<Shell x:Class="CalculadoraUnimex.App.AppSell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:CalculadoraUnimex.App"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.NavBarIsVisible="False">
+  <ShellContent Route="login" ContentTemplate="{DataTemplate local:MainPage}" />
+</Shell>

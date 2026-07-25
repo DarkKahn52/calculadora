@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--Autor: Pablo Fecha: 25/07/2026-->
+<ContentPage
+    x:Class="CalculadoraUnimex.App.Pages.CarPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource Navy900}">
+
+    <Grid RowDefinitions="Auto,*">
+        <Border
+            Grid.Row="0"
+            Padding="18"
+            BackgroundColor="#D1020819"
+            Stroke="#00E5FF"
+            StrokeThickness="1">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Image Source="logo.png" HeightRequest="50" />
+
+                <VerticalStackLayout Grid.Column="1" Margin="12,0">
+                    <Label
+                        Text="Calculadora UNIMEX"
+                        TextColor="White"
+                        FontSize="20"
+                        FontAttributes="Bold" />
+                    <Label
+                        x:Name="UserLabel"
+                        TextColor="#D9ECFF"
+                        FontSize="12" />
+                </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="2"
+                    Text="Salir"
+                    Style="{StaticResource DangerButton}"
+                    Clicked="OnLogoutClicked" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="22">
+                <Border Style="{StaticResource GlassCard}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label
+                            Text="¡Bienvenido!"
+                            Style="{StaticResource Title}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Gracias por visitarnos. Observa este coche obtenido mediante el consumo de una API externa."
+                            Style="{StaticResource Subtitle}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Border
+                            HeightRequest="280"
+                            BackgroundColor="#55001435"
+                            Stroke="#00E5FF"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22">
+                            <Grid>
+                                <Image
+                                    x:Name="CarImage"
+                                    Aspect="AspectFill" />
+
+                                <ActivityIndicator
+                                    x:Name="Loading"
+                                    IsRunning="False"
+                                    IsVisible="False"
+                                    Color="#00E5FF" />
+
+                                <Label
+                                    x:Name="MessageLabel"
+                                    Padding="18"
+                                    Text="Pulsa el botón para cargar un coche"
+                                    TextColor="#D9ECFF"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <Label
+                            x:Name="PhotographerLabel"
+                            TextColor="#D9ECFF"
+                            FontSize="13"
+                            HorizontalTextAlignment="Center"
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="DescriptionLabel"
+                            TextColor="#AFCBDF"
+                            FontSize="12"
+                            HorizontalTextAlignment="Center"
+                            IsVisible="False" />
+
+                        <Button
+                            x:Name="ChangeButton"
+                            Text="Cambiar coche"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OnChangeCarClicked" />
+
+                        <Button
+                            x:Name="ContinueButton"
+                            Text="🧮 Continuar a la calculadora"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnContinueToCalculatorClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
